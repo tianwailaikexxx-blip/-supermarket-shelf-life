@@ -1,0 +1,11 @@
+# WeChat Mini Program
+node_modules/
+.DS_Store
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# Project specific
+project.private.config.json

@@ -1,0 +1,97 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- ===== 上半部分：日期展示区 ===== -->
+  <view class="result-section" wx:if="{{result}}">
+    <!-- 状态标签 -->
+    <view class="status-bar" style="background-color: {{statusInfo.bg}}">
+      <text class="status-text" style="color: {{statusInfo.color}}">● {{statusInfo.tag}}</text>
+    </view>
+
+    <!-- 三列日期卡片 -->
+    <view class="date-cards">
+      <!-- 转临日期（1-4天不显示） -->
+      <view class="date-card card-zhuanlin" wx:if="{{result.showZhuanlin}}">
+        <view class="card-badge zhuanlin">转临日期</view>
+        <view class="card-date">{{result.zhuanlinDate}}</view>
+        <view class="card-days {{result.toZhuanlin < 0 ? 'over' : ''}}">
+          {{result.toZhuanlin >= 0 ? '剩 ' + result.toZhuanlin + ' 天' : '过 ' + (-result.toZhuanlin) + ' 天'}}
+        </view>
+      </view>
+
+      <!-- 下架日期 -->
+      <view class="date-card card-xiajia">
+        <view class="card-badge xiajia">下架日期</view>
+        <view class="card-date">{{result.xiajiaDate}}</view>
+        <view class="card-days {{result.toXiajia < 0 ? 'over' : ''}}">
+          {{result.toXiajia >= 0 ? '剩 ' + result.toXiajia + ' 天' : '过 ' + (-result.toXiajia) + ' 天'}}
+        </view>
+      </view>
+
+      <!-- 到保日期 -->
+      <view class="date-card card-expiry">
+        <view class="card-badge expiry">到保日期</view>
+        <view class="card-date">{{result.expiryDate}}</view>
+        <view class="card-days {{result.toExpiry < 0 ? 'over' : ''}}">
+          {{result.toExpiry >= 0 ? '剩 ' + result.toExpiry + ' 天' : '过 ' + (-result.toExpiry) + ' 天'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未计算时的占位 -->
+  <view class="placeholder-top" wx:if="{{!result}}">
+    <view class="placeholder-text">输入保质期后点击计算</view>
+  </view>
+
+  <!-- ===== 中间部分：输入区 ===== -->
+  <view class="input-section">
+    <!-- 生产日期 -->
+    <picker class="row-picker" mode="date" value="{{prodDate}}" end="{{today}}" bindchange="onDateChange">
+      <view class="input-row">
+        <text class="input-label">生产日期</text>
+        <view class="date-value">{{prodDate}}</view>
+      </view>
+    </picker>
+
+    <!-- 保质期 -->
+    <view class="input-row">
+      <text class="input-label">保质期</text>
+      <view class="shelf-row">
+        <input class="shelf-input" type="number" value="{{shelfLife}}" placeholder="输入天数" bindinput="onShelfLifeInput" />
+        <view class="unit-tabs">
+          <view class="unit-tab {{unit === 'day' ? 'active' : ''}}" bindtap="onUnitChange" data-unit="day">天</view>
+          <view class="unit-tab {{unit === 'month' ? 'active' : ''}}" bindtap="onUnitChange" data-unit="month">月</view>
+          <view class="unit-tab {{unit === 'year' ? 'active' : ''}}" bindtap="onUnitChange" data-unit="year">年</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 计算按钮 -->
+    <button class="calc-btn" bindtap="onCalculate">计算</button>
+
+    <!-- 快捷输入 -->
+    <view class="quick-section">
+      <view class="quick-title">快捷选择保质期</view>
+      <view class="quick-grid">
+        <view class="quick-item" bindtap="onQuick" data-days="7" data-unit="day">7 天</view>
+        <view class="quick-item" bindtap="onQuick" data-days="21" data-unit="day">21 天</view>
+        <view class="quick-item" bindtap="onQuick" data-days="25" data-unit="day">25 天</view>
+        <view class="quick-item" bindtap="onQuick" data-days="28" data-unit="day">28 天</view>
+        <view class="quick-item" bindtap="onQuick" data-days="60" data-unit="day">60 天</view>
+        <view class="quick-item" bindtap="onQuick" data-days="75" data-unit="day">75 天</view>
+        <view class="quick-item" bindtap="onQuick" data-days="80" data-unit="day">80 天</view>
+        <view class="quick-item" bindtap="onQuick" data-days="90" data-unit="day">90 天</view>
+        <view class="quick-item" bindtap="onQuick" data-days="3" data-unit="month">3 个月</view>
+        <view class="quick-item" bindtap="onQuick" data-days="180" data-unit="day">180 天</view>
+        <view class="quick-item" bindtap="onQuick" data-days="6" data-unit="month">6 个月</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 下半部分：广告位 ===== -->
+  <view class="ad-section">
+    <view class="ad-placeholder">
+      <text class="ad-text">广告位</text>
+    </view>
+  </view>
+</view>

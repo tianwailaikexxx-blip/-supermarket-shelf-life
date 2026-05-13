@@ -1,0 +1,244 @@
+/* pages/index/index.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 上半部分：日期展示 ===== */
+.result-section {
+  padding: 16rpx 24rpx 0;
+}
+
+.status-bar {
+  text-align: center;
+  padding: 14rpx;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.status-text {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.date-cards {
+  display: flex;
+  gap: 14rpx;
+}
+
+.date-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 14rpx;
+  padding: 20rpx 10rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.05);
+  border-top: 6rpx solid #ccc;
+}
+
+.card-zhuanlin { border-top-color: #2196F3; }
+.card-xiajia   { border-top-color: #ff9800; }
+.card-expiry   { border-top-color: #f44336; }
+
+.card-badge {
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  display: inline-block;
+  margin-bottom: 8rpx;
+  color: #fff;
+}
+
+.card-badge.zhuanlin { background: #2196F3; }
+.card-badge.xiajia   { background: #ff9800; }
+.card-badge.expiry   { background: #f44336; }
+
+.card-date {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.card-days {
+  font-size: 22rpx;
+  color: #4CAF50;
+}
+
+.card-days.over {
+  color: #f44336;
+}
+
+/* 未计算占位 */
+.placeholder-top {
+  padding: 60rpx 24rpx;
+  text-align: center;
+}
+
+.placeholder-text {
+  font-size: 28rpx;
+  color: #ccc;
+}
+
+/* ===== 中间部分：输入区 ===== */
+.input-section {
+  margin: 20rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.input-label {
+  width: 120rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.row-picker {
+  margin-bottom: 18rpx;
+}
+
+.row-picker .input-row {
+  margin-bottom: 0;
+}
+
+.date-value {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 20rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.shelf-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.shelf-input {
+  flex: 1;
+  height: 72rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.unit-tabs {
+  display: flex;
+  background: #f0f0f0;
+  border-radius: 12rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.unit-tab {
+  width: 72rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #888;
+  transition: all 0.2s;
+}
+
+.unit-tab.active {
+  background: #4CAF50;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 计算按钮 */
+.calc-btn {
+  width: 100%;
+  height: 80rpx;
+  background: linear-gradient(135deg, #4CAF50, #388E3C);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 80rpx;
+}
+
+/* 快捷输入 */
+.quick-section {
+  margin-top: 20rpx;
+}
+
+.quick-title {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.quick-item {
+  height: 56rpx;
+  padding: 0 20rpx;
+  background: #f0f8f0;
+  color: #4CAF50;
+  font-size: 24rpx;
+  font-weight: 500;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid #d0e8d0;
+  transition: all 0.2s;
+}
+
+.quick-item:active {
+  background: #4CAF50;
+  color: #fff;
+}
+
+/* ===== 下半部分：广告位 ===== */
+.ad-section {
+  flex: 1;
+  padding: 20rpx 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-placeholder {
+  width: 100%;
+  height: 200rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 2rpx dashed #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-text {
+  font-size: 28rpx;
+  color: #ccc;
+}
